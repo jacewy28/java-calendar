@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox prefHeight="463.0" prefWidth="760.0" style="-fx-font-family: Arial; -fx-font-size: 14px;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojecttodo.HelloController">
+
+   <children>
+      <!-- Left Sidebar -->
+      <VBox prefWidth="200.0" spacing="10.0" style="-fx-padding: 10; -fx-background-color: #f4f4f4;" HBox.hgrow="ALWAYS">
+         <children>
+            <Button onAction="#showTodoList" style="-fx-background-color: #0078D4; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 5;" text="To-Do List" />
+            <Button onAction="#showCalendar" style="-fx-background-color: #0078D4; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 5;" text="Calendar" />
+
+            <VBox prefHeight="484.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <ComboBox fx:id="userSelect" onAction="#loadUser" prefWidth="150.0" promptText="select list" style="-fx-background-color: white; -fx-border-color: #ccc; -fx-padding: 5;" />
+                  <ListView fx:id="calendarToDo" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #ddd; -fx-background-color: white;" visible="false" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Button onAction="#addList" prefHeight="25.0" prefWidth="82.0" style="-fx-background-color: #8bbd0b; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 5;" text="SAVE" />
+                        <Button onAction="#deleteList" prefHeight="25.0" prefWidth="91.0" style="-fx-background-color: #bd0b5b; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 5;" text="DELETE" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+
+      <!-- Main Content Area -->
+      <VBox prefWidth="560.0" spacing="10.0" style="-fx-padding: 10;" HBox.hgrow="ALWAYS">
+
+         <!-- Spacer -->
+         <HBox spacing="10.0" />
+
+         <!-- Filters -->
+         <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+            <children>
+               <ComboBox fx:id="taskFilter" onAction="#filterItems" prefWidth="150.0" promptText="Tasks" style="-fx-background-color: white; -fx-border-color: #ccc; -fx-padding: 5;" />
+               <TextField fx:id="txtName" text="List 1" />
+               <TextField fx:id="txtSearch" onKeyReleased="#searchTasks" promptText="Search" style="-fx-background-color: white; -fx-border-color: #ccc; -fx-padding: 5;" />
+            </children>
+         </HBox>
+
+         <!-- Stack Pane for Switching Views -->
+         <StackPane fx:id="mainViewArea" VBox.vgrow="ALWAYS">
+
+            <!-- To-Do Page -->
+            <VBox fx:id="todoPage" spacing="10.0">
+               <HBox spacing="10.0">
+                  <TextField fx:id="txtInput" style="-fx-background-color: white; -fx-border-color: #ccc; -fx-padding: 5;" HBox.hgrow="ALWAYS" />
+                  <DatePicker fx:id="datePicker" style="-fx-background-color: white; -fx-border-color: #ccc; -fx-padding: 5;" />
+                  <Button fx:id="btnAdd" onAction="#addTask" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-border-radius: 5;" text="Add" />
+               </HBox>
+
+               <ListView fx:id="lstToDo" onMouseClicked="#changeTask" style="-fx-border-color: #ddd; -fx-background-color: white;" VBox.vgrow="ALWAYS" />
+            </VBox>
+
+            <!-- Calendar Page -->
+            <BorderPane fx:id="calendarPage" managed="false" style="-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-border-width: 1;" visible="false">
+
+               <top>
+                  <HBox alignment="CENTER" spacing="10.0" style="-fx-padding: 10;">
+                     <Button fx:id="monthPrev" onAction="#goBackCalendar" style="-fx-background-color: #0078D4; -fx-text-fill: white; -fx-border-radius: 5;" text="Prev" />
+                     <Label fx:id="monthLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     <Button fx:id="monthNext" onAction="#goNextCalendar" style="-fx-background-color: #0078D4; -fx-text-fill: white; -fx-border-radius: 5;" text="Next" />
+                  </HBox>
+               </top>
+
+               <center>
+                  <GridPane fx:id="calendarGrid" alignment="CENTER" gridLinesVisible="true" hgap="10.0" style="-fx-padding: 10; -fx-background-color: #f9f9f9;" vgap="10.0">
+                     <!-- Calendar day cells will go here -->
+                  </GridPane>
+               </center>
+            </BorderPane>
+         </StackPane>
+      </VBox>
+   </children>
+</HBox>
